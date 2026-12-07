@@ -1,12 +1,17 @@
 [gd_scene format=3 uid="uid://c4s3axjmbk1yk"]
 
 [ext_resource type="Texture2D" uid="uid://bf3wfoc10waen" path="res://icon.svg" id="1_207ph"]
+[ext_resource type="Script" uid="uid://kcpdl4mwuxcq" path="res://scripts/jogador.gd" id="1_aeuq8"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_oy3ih"]
 radius = 36.0
 height = 120.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_oy3ih"]
+radius = 100.12492
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1419979810]
+script = ExtResource("1_aeuq8")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1841654932]
 root_node = NodePath("../Sprite2D")
@@ -16,3 +21,8 @@ texture = ExtResource("1_207ph")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=184536940]
 shape = SubResource("CapsuleShape2D_oy3ih")
+
+[node name="AreaInteracao" type="Area2D" parent="." unique_id=390646881]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaInteracao" unique_id=1619331620]
+shape = SubResource("CircleShape2D_oy3ih")
