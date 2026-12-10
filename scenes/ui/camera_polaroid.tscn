@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://g3bte0raxsif"]
+
+[ext_resource type="Script" uid="uid://cynbbso4dbm8a" path="res://scripts/camera_polaroid.gd" id="1_j8ajo"]
+[ext_resource type="Texture2D" uid="uid://dvu0ohejhjwfi" path="res://data/assets/tela_camera.png" id="2_o182w"]
+[ext_resource type="AudioStream" uid="uid://ddudmepdulmqo" path="res://data/assets/sons/pegar_camera.wav" id="3_62pqp"]
+[ext_resource type="AudioStream" uid="uid://dh60jp8ocijko" path="res://data/assets/sons/largar_camera.wav" id="3_ui3au"]
+
+[node name="CameraPolaroid" type="CanvasLayer" unique_id=695216683]
+script = ExtResource("1_j8ajo")
+som_pegar_camera = ExtResource("3_62pqp")
+som_tirar_camera = ExtResource("3_ui3au")
+
+[node name="FlashTela" type="ColorRect" parent="." unique_id=1185225514]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MolduraPolaroid" type="TextureRect" parent="." unique_id=1997105297]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("2_o182w")
+expand_mode = 1
+
+[node name="SomClique" type="AudioStreamPlayer2D" parent="." unique_id=1945636006]
+stream = ExtResource("3_62pqp")
+
+[node name="PainelSelecao" type="PanelContainer" parent="." unique_id=1070951738]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margem" type="MarginContainer" parent="PainelSelecao" unique_id=368844248]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 100
+
+[node name="CaixaPrincipal" type="VBoxContainer" parent="PainelSelecao/Margem" unique_id=436141492]
+layout_mode = 2
+
+[node name="Titulo" type="Label" parent="PainelSelecao/Margem/CaixaPrincipal" unique_id=1333237584]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Fotos"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Status" type="Label" parent="PainelSelecao/Margem/CaixaPrincipal" unique_id=1820350716]
+layout_mode = 2
+
+[node name="Rolagem" type="ScrollContainer" parent="PainelSelecao/Margem/CaixaPrincipal" unique_id=1593193984]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GradeFotos" type="GridContainer" parent="PainelSelecao/Margem/CaixaPrincipal/Rolagem" unique_id=281440890]
+layout_mode = 2
+
+[node name="LinhaBotoes" type="HBoxContainer" parent="PainelSelecao/Margem/CaixaPrincipal" unique_id=2113859794]
+layout_mode = 2
+theme_override_constants/separation = 600
+alignment = 1
+
+[node name="BotaoImprimir" type="Button" parent="PainelSelecao/Margem/CaixaPrincipal/LinhaBotoes" unique_id=1113482745]
+custom_minimum_size = Vector2(70, 30)
+layout_mode = 2
+text = "Imprimir"
+icon_alignment = 1
+
+[node name="BotaoFecharSelecao" type="Button" parent="PainelSelecao/Margem/CaixaPrincipal/LinhaBotoes" unique_id=878426657]
+layout_mode = 2
+text = "Fechar Seleção"
